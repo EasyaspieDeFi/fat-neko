@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 # Fat Neko facelift v3 — self-correcting: strips any prior fn-facelift block, re-injects corrected one.
 import re, sys
-P = '/home/example-user/dev/fat-neko/index.html'
+from pathlib import Path
+
+P = Path(__file__).resolve().parent.parent / 'index.html'
 h = open(P, encoding='utf-8').read()
 
 # Remove any previously injected blocks (idempotent / re-runnable).
